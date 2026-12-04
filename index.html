@@ -111,7 +111,7 @@
     <p class="sub">CrewClock is GPS time tracking built by a contractor, for field crews. No paper time cards, no guessing, no rebuilding the week on Friday. It runs every day at CNY Sealing &amp; Paving — a 25-person paving, sealing, concrete, and snow operation in Syracuse, NY.</p>
     <a class="btn" href="#demo">Book a 20-minute demo</a>
     <!-- One-pager PDF will be hosted alongside this page; point this link at the PDF file once uploaded. -->
-    <a class="paper" href="#">Prefer paper? Download the one-pager (PDF)</a>
+    <a class="paper" href="CrewClock-One-Pager.pdf">Prefer paper? Download the one-pager (PDF)</a>
   </div>
 </div>
 
@@ -225,28 +225,9 @@
       <h2>Book a demo</h2>
       <p><strong>See it running on a real company, not a slide deck.</strong></p>
       <p style="color:var(--muted);margin-top:8px">A demo is 20 minutes with John Centore, the owner of CNY Sealing &amp; Paving — the company CrewClock was built in. You'll see real crews, real jobs, and real data, and you can ask him anything about running it.</p>
-      <!-- FORM WIRING (pipeline/calendar step): this form is not yet connected to a backend.
-           When the endpoint is ready, POST submissions to it so each one creates a pipeline
-           tracker entry and a calendar hold with a prep note for John. -->
-      <form id="demoForm" action="#" method="post">
-        <label>Your name
-          <input type="text" name="name" required autocomplete="name">
-        </label>
-        <label>Company
-          <input type="text" name="company" required autocomplete="organization">
-        </label>
-        <label>Phone
-          <input type="tel" name="phone" required autocomplete="tel">
-        </label>
-        <label>Email
-          <input type="email" name="email" required autocomplete="email">
-        </label>
-        <label class="full">Best time to reach you
-          <input type="text" name="best_time" placeholder="e.g. Weekday mornings, or Tuesday after 3">
-        </label>
-        <button type="submit">Request my demo</button>
-      </form>
-      <div class="thanks" id="demoThanks">Thanks — we'll call you to set up your demo.</div>
+      <!-- Demo requests go to the Google Form; responses land in the "Demo Requests — Pipeline Intake" sheet. -->
+      <p style="margin-top:22px"><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSdytcK0j6ySJLSCwWQyl5-pYEvOua1UMq5az_esWcyqE9NDeQ/viewform" target="_blank" rel="noopener" style="display:inline-block;font-size:17px;padding:14px 28px">Request my demo</a></p>
+      <p style="color:var(--muted);margin-top:10px;font-size:14px">Two minutes to fill out — we'll call you to set up your demo.</p>
     </div>
   </div>
 </section>
@@ -257,14 +238,6 @@
     <p style="margin-top:6px">CrewClock runs daily at CNY Sealing &amp; Paving, Syracuse NY. Savings figure is the owner's, Dec 2026.</p>
   </div>
 </footer>
-
-<script>
-  document.getElementById('demoForm').addEventListener('submit', function (e) {
-    e.preventDefault();
-    this.style.display = 'none';
-    document.getElementById('demoThanks').style.display = 'block';
-  });
-</script>
 
 </body>
 </html>
