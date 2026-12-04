@@ -106,6 +106,18 @@
   .custom{margin-top:16px;background:var(--steel-l);border:1px dashed var(--steel);border-radius:var(--radius);padding:18px 22px;font-weight:700;color:var(--steel-d)}
   .pnote{margin-top:16px;color:var(--muted);max-width:760px}
   .pnote strong{color:var(--ink)}
+  /* Feature checklist */
+  .checks{list-style:none}
+  .checks li{padding:8px 0 8px 30px;position:relative;border-bottom:1px dashed var(--line);font-size:15.5px;color:var(--muted)}
+  .checks li:last-child{border-bottom:none}
+  .checks li::before{content:"✓";position:absolute;left:2px;top:8px;color:#1d9e57;font-weight:900}
+  .checks li b{color:var(--char)}
+  /* Customizable list (inside dark proof panel) */
+  .proof .cust{display:grid;grid-template-columns:1fr 1fr;gap:9px 28px;list-style:none;margin-top:16px;max-width:860px}
+  .proof .cust li{padding-left:27px;position:relative;color:#dbe7f1;font-size:15.5px}
+  .proof .cust li::before{content:"✓";position:absolute;left:2px;top:0;color:var(--amber);font-weight:900}
+  .proof .cust li b{color:#fff}
+  @media (max-width:720px){.proof .cust{grid-template-columns:1fr}}
   /* Demo */
   .demo-box{background:var(--char);color:#fff;border-radius:var(--radius);padding:38px;border-top:6px solid var(--amber)}
   .demo-box h2{color:#fff}
@@ -129,6 +141,7 @@
     <a class="logo" href="#">Crew<b>Clock</b><small>Time tracking for field crews</small></a>
     <nav aria-label="Main">
       <a href="#features">What it does</a>
+      <a href="#industries">Industries</a>
       <a href="#addons">Add-ons</a>
       <a href="#how">How it works</a>
       <a href="#pricing">Pricing</a>
@@ -168,7 +181,7 @@
   </div>
   <div class="stats">
     <div class="wrap">
-      <div class="stat"><div class="n">$1,900<span>/mo</span></div><div class="l">Saved every month vs. the old system</div></div>
+      <div class="stat"><div class="n">One <span>app</span></div><div class="l">Time cards, job tracking &amp; payroll hours — combined</div></div>
       <div class="stat"><div class="n">25<span>-person</span></div><div class="l">Working operation it was built inside</div></div>
       <div class="stat"><div class="n">GPS<span>-stamped</span></div><div class="l">Every punch, at the job site</div></div>
     </div>
@@ -180,8 +193,100 @@
     <div class="proof reveal">
       <p class="kicker" style="color:var(--amber)">Field-tested, not focus-grouped</p>
       <h2>Proven in a real business</h2>
-      <p class="big"><strong>In the operation that built it, CrewClock saves $1,900 a month</strong> against the system it replaced.</p>
-      <p>That's the owner's own figure, from his own books — not a projection and not a sales claim. The system was built inside a working contracting company to fix its own problems first, which is why it fits how crews actually work.</p>
+      <p class="big"><strong>Built by a working contractor — and run on his own crews, all year long.</strong></p>
+      <p>CrewClock was built inside a real contracting company to fix its own problems first, which is why it fits how crews actually work. It replaced the paper time cards, the Friday payroll scramble, and the separate tools the office was juggling — and combined them into one system the whole company runs on every day. What it saved that operation is real, proven, and on the books: ask in the demo, and the owner will walk you through his own numbers.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="proof reveal">
+      <p class="kicker" style="color:var(--amber)">Your business, your way</p>
+      <h2>Fully customizable for any business</h2>
+      <p>CrewClock was built around one company's way of working — and rebuilt to bend to yours. Your crews, your jobs, your divisions, your rules: we set it up around how your business actually runs, and adjust it as you grow. Need it to work a different way? We build it that way.</p>
+      <p style="margin-top:16px"><strong>What gets set up your way:</strong></p>
+      <ul class="cust">
+        <li><b>Crews &amp; divisions</b> — structured the way your company is actually organized</li>
+        <li><b>Jobs &amp; sites</b> — your job list and sites loaded in and kept current</li>
+        <li><b>Snow sites &amp; opens-at times</b> — set site by site with the Snow module</li>
+        <li><b>Subcontractor access</b> — which subs see which sites, under their own names</li>
+        <li><b>Notifications</b> — assignment texts and customer emails set up the way you want them</li>
+        <li><b>Add-ons</b> — turn on only the modules your operation needs</li>
+      </ul>
+  </div>
+</section>
+
+<section id="industries">
+  <div class="wrap">
+    <p class="kicker">Who it's for</p>
+    <h2>Built for any crew that works outside an office</h2>
+    <p class="lead">If your people start the day at a shop, a yard, or a job site — not a desk — CrewClock fits your kind of work. It was built inside a paving and snow operation, and it bends to any trade with crews in the field.</p>
+    <div class="grid3">
+      <div class="card reveal">
+        <h3>Paving &amp; asphalt</h3>
+        <p>Crews jump between lots and road jobs all day. Job switching keeps every hour on the right job — no sorting it out on Friday.</p>
+      </div>
+      <div class="card reveal">
+        <h3>Sealcoating</h3>
+        <p>A different driveway or lot every few hours. Every punch is GPS-stamped at the property, so the hours prove themselves.</p>
+      </div>
+      <div class="card reveal">
+        <h3>Concrete</h3>
+        <p>Pour, finish, and form crews tracked job by job — from the first truck out to the last man off site.</p>
+      </div>
+      <div class="card reveal">
+        <h3>Snow &amp; ice management</h3>
+        <p>Storm work runs on its own rules. Add the Snow module for a dispatch board, site lists, service logging, and opens-at deadlines.</p>
+      </div>
+      <div class="card reveal">
+        <h3>Landscaping &amp; lawn care</h3>
+        <p>Route crews hitting a dozen properties a day clock in at each address — every stop accounted for.</p>
+      </div>
+      <div class="card reveal">
+        <h3>Roofing</h3>
+        <p>Tear-off and install crews on a new roof every day or two. Hours follow the crew to the right job automatically.</p>
+      </div>
+      <div class="card reveal">
+        <h3>Excavation &amp; site work</h3>
+        <p>Operators and laborers spread across sites — see who's where, on what job, live from the office.</p>
+      </div>
+      <div class="card reveal">
+        <h3>General construction</h3>
+        <p>Multiple jobs, multiple crews, one live view of who's clocked in and where the hours are going.</p>
+      </div>
+      <div class="card reveal">
+        <h3>Plumbing</h3>
+        <p>Techs running service calls all day clock in at each stop — no end-of-day timesheet guesswork.</p>
+      </div>
+      <div class="card reveal">
+        <h3>HVAC</h3>
+        <p>Install crews and service techs tracked job by job, from the morning shop punch to the last call.</p>
+      </div>
+      <div class="card reveal">
+        <h3>Electrical contractors</h3>
+        <p>Rough-in, trim-out, and service crews on different sites — every hour lands on the right job.</p>
+      </div>
+      <div class="card reveal">
+        <h3>Painting</h3>
+        <p>Crews moving house to house and building to building, clocked in at each property they work.</p>
+      </div>
+      <div class="card reveal">
+        <h3>Fencing</h3>
+        <p>Install crews covering long runs and multiple properties in a day — punches show where the work happened.</p>
+      </div>
+      <div class="card reveal">
+        <h3>Tree service</h3>
+        <p>Climbing and ground crews on a new address for almost every job — GPS punches prove where the crew was.</p>
+      </div>
+      <div class="card reveal">
+        <h3>Property maintenance</h3>
+        <p>Techs covering a whole portfolio of properties, with every visit clocked at the site.</p>
+      </div>
+      <div class="card reveal">
+        <h3>Trucking &amp; delivery crews</h3>
+        <p>Drivers and helpers on the move all day — clock in where the day starts and switch as the work changes.</p>
+      </div>
     </div>
   </div>
 </section>
@@ -251,6 +356,40 @@
         <div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 1 3 3v5a3 3 0 1 1-6 0V6a3 3 0 0 1 3-3z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div>
         <h3>Dispatch voice assistant</h3>
         <p>Hands-free voice help for dispatch during busy stretches.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="all-features">
+  <div class="wrap">
+    <p class="kicker">The complete list</p>
+    <h2>Every feature, on the record</h2>
+    <p class="lead">The full reference list — nothing held back. The core is included for every company; add-ons are optional, priced on top, and you only pay for the ones you turn on.</p>
+    <div class="grid">
+      <div class="card reveal">
+        <h3 style="margin-bottom:10px">Core — included with every CrewClock</h3>
+        <ul class="checks">
+          <li><b>GPS clock-ins &amp; clock-outs</b> — live punches stamped with location at the job site</li>
+          <li><b>Job switching</b> — crews move mid-day and the hours move with them, onto the right job</li>
+          <li><b>Timesheets</b> — clean timesheets and payroll hours, no end-of-week rebuild</li>
+          <li><b>Employees &amp; crews</b> — your whole roster and crew structure in one place</li>
+          <li><b>Jobs &amp; customers</b> — synced in from QuickBooks, so the list is never typed twice</li>
+          <li><b>Manager live view</b> — who is clocked in, where they are, and what job they're on, right now</li>
+          <li><b>Reports</b> — manager reports on hours and jobs, ready when you need them</li>
+        </ul>
+      </div>
+      <div class="card reveal">
+        <h3 style="margin-bottom:10px">Add-ons — turn on only what you need</h3>
+        <ul class="checks">
+          <li><b>Snow module</b> — dispatch board, site lists, service logging, and opens-at deadlines for winter work</li>
+          <li><b>Subcontractor management</b> — sub companies and users, site access under their own names, insurance-certificate tracking with expiry alerts</li>
+          <li><b>Proposals &amp; contracts</b> — build proposals and contracts on the computer side and send them through the e-sign flow</li>
+          <li><b>Mass email</b> — storm updates and customer emails sent straight from the app</li>
+          <li><b>SMS notifications</b> — assignment texts to your crews on your own texting line</li>
+          <li><b>PSOA voice assistant</b> — hands-free voice help for dispatch</li>
+          <li><b>API / ops reports access</b> — deeper operational reporting for your office</li>
+        </ul>
       </div>
     </div>
   </div>
@@ -330,7 +469,7 @@
 <footer>
   <div class="wrap">
     <p><strong>CrewClock</strong> — A Centore's AI Solutions product.</p>
-    <p style="margin-top:6px">CrewClock runs daily in a real 25-person field operation. Savings figure is the owner's, from live use, Dec 2026.</p>
+    <p style="margin-top:6px">CrewClock runs daily in a real 25-person field operation, on the owner's own crews.</p>
   </div>
 </footer>
 
