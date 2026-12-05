@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FAQ — CrewClock | mycrewclock.com</title>
+<meta name="description" content="Answers to the questions crew-company owners ask about CrewClock: GPS clock-ins, job switching, QuickBooks, snow, subcontractors, pricing, and getting started.">
+<style>
+  :root{
+    --char:#101820; --char2:#182635; --navy:#0e2237;
+    --steel:#2f7fc4; --steel-d:#1d4e79; --steel-l:#dcebf7;
+    --amber:#f5a800; --amber-d:#c78500;
+    --ink:#1c2530; --muted:#5a6a78; --line:#d8e2ea;
+    --bg:#f4f6f8; --card:#ffffff; --radius:12px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;font-size:17px}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+  .kicker{text-transform:uppercase;letter-spacing:.16em;font-size:12.5px;font-weight:800;color:var(--steel)}
+  h1,h2,h3{font-family:"Arial Narrow","Helvetica Neue Condensed",-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;letter-spacing:.01em}
+  h2{font-size:32px;font-weight:800;text-transform:uppercase;color:var(--char);line-height:1.15}
+  .lead{color:var(--muted);max-width:720px;margin:10px 0 30px}
+  section{padding:64px 0}
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+  .reveal.in{opacity:1;transform:none}
+  /* Nav */
+  header{position:sticky;top:0;z-index:50;background:var(--char);box-shadow:0 2px 14px rgba(0,0,0,.35)}
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:13px 0;gap:12px;flex-wrap:wrap}
+  .logo{color:#fff;text-decoration:none;font-weight:900;font-size:23px;letter-spacing:.04em;text-transform:uppercase}
+  .logo b{color:var(--amber);font-weight:900}
+  .logo small{display:block;font-size:11px;font-weight:600;letter-spacing:.18em;color:#9fb4c6;text-transform:uppercase}
+  .nav nav{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+  .nav nav a{color:#d7e3ee;text-decoration:none;font-size:15px;font-weight:600}
+  .nav nav a:hover{color:#fff}
+  .btn{display:inline-block;background:var(--amber);color:#161006;text-decoration:none;font-weight:800;padding:13px 26px;border-radius:8px;font-size:16.5px;box-shadow:0 4px 0 var(--amber-d);transition:transform .15s ease,box-shadow .15s ease}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 6px 0 var(--amber-d)}
+  .nav .btn{padding:10px 20px;box-shadow:none}
+  /* Page hero */
+  .pagehero{background:linear-gradient(135deg,var(--char) 0%,var(--navy) 62%,#14324f 100%);color:#fff;padding:54px 0}
+  .pagehero .kicker{color:var(--amber)}
+  .pagehero h1{font-size:38px;line-height:1.1;font-weight:900;text-transform:uppercase;margin:12px 0}
+  .pagehero p{font-size:18px;color:#c3d3e2;max-width:660px}
+  /* Cards */
+  .card{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--steel);border-radius:var(--radius);padding:24px}
+  .alt{background:#e9eef3}
+  /* FAQ */
+  .faq{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--steel);border-radius:var(--radius);padding:22px 24px;margin-bottom:16px}
+  .faq h3{font-size:18.5px;font-weight:800;color:var(--char);margin-bottom:6px}
+  .faq p{color:var(--muted);font-size:15.5px}
+  .faq p+p{margin-top:8px}
+  .faq a{color:var(--steel-d);font-weight:700}
+  .faqgroup{font-size:22px;margin:34px 0 16px}
+  .faqgroup:first-of-type{margin-top:0}
+  /* Demo */
+  .demo-box{background:var(--char);color:#fff;border-radius:var(--radius);padding:38px;border-top:6px solid var(--amber)}
+  .demo-box h2{color:#fff}
+  .demo-box p{color:#c3d3e2;max-width:700px}
+  .demo-box p strong{color:#fff}
+  /* Footer */
+  footer{background:var(--char);color:#8fa5b8;padding:30px 0;font-size:14.5px;border-top:1px solid #26384a}
+  footer strong{color:#fff}
+  footer .footnav{display:flex;gap:20px;flex-wrap:wrap;margin-top:16px}
+  footer .footnav a{color:#d7e3ee;text-decoration:none;font-weight:600}
+  footer .footnav a:hover{color:#fff}
+  @media (max-width:720px){
+    .pagehero h1{font-size:30px}section{padding:42px 0}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="index.html">Crew<b>Clock</b><small>Time tracking for field crews</small></a>
+    <nav aria-label="Main">
+      <a href="index.html#features">What it does</a>
+      <a href="index.html#industries">Industries</a>
+      <a href="index.html#addons">Add-ons</a>
+      <a href="index.html#how">How it works</a>
+      <a href="index.html#pricing">Pricing</a>
+      <a class="btn" href="index.html#demo">Book a demo</a>
+    </nav>
+  </div>
+</header>
+
+<div class="pagehero">
+  <div class="wrap">
+    <p class="kicker">Questions, answered straight</p>
+    <h1>Frequently asked questions</h1>
+    <p>The things crew-company owners ask us before they switch off paper time cards. Anything else — ask it live in the demo.</p>
+  </div>
+</div>
+
+<section>
+  <div class="wrap" style="max-width:860px">
+
+    <h2 class="faqgroup">Out in the field</h2>
+
+    <div class="faq reveal">
+      <h3>How do my crews clock in and out?</h3>
+      <p>From their phones. Each crew member clocks in and out in the CrewClock app, and every punch is stamped with GPS at the job site — so you know the hours are real because you can see where they started.</p>
+    </div>
+
+    <div class="faq reveal">
+      <h3>Do we need to buy phones or any special equipment?</h3>
+      <p>No. CrewClock runs on the phones your crews already carry. There is no separate hardware to buy, mount, or hand out.</p>
+    </div>
+
+    <div class="faq reveal">
+      <h3>What if a crew works two or three jobs in one day?</h3>
+      <p>They use job switching. When a crew moves mid-day, the hours move with them — every hour lands on the right job, so there is no sorting it out at payroll time.</p>
+    </div>
+
+    <div class="faq reveal">
+      <h3>What happens if there's no cell signal at a job site?</h3>
+      <p>Punches are made from the phone and stamped with GPS at the job site, and signal strength varies from site to site. If your work regularly takes crews into dead zones, bring it up in the demo — we'll walk through exactly how CrewClock handles your sites before you commit to anything.</p>
+    </div>
+
+    <div class="faq reveal">
+      <h3>Can I see where everybody is during the day?</h3>
+      <p>Yes. The manager live view shows who is clocked in, where they are, and what job they're on, right now. Timesheets and manager reports on hours and jobs are ready when you need them.</p>
+    </div>
+
+    <div class="faq reveal">
+      <h3>Does it actually replace our paper time cards?</h3>
+      <p>That's the point of it. CrewClock produces clean timesheets and payroll hours with no end-of-week rebuild — no paper cards, no guessing, no Friday payroll scramble.</p>
+    </div>
+
+    <h2 class="faqgroup">Setup, QuickBooks &amp; customization</h2>
+
+    <div class="faq reveal">
+      <h3>How does setup work?</h3>
+      <p>In person, at your shop — not over a Zoom call with a stranger. We set up your company, your crews, and your jobs with you, and your crews start clocking in from day one.</p>
+    </div>
+
+    <div class="faq reveal">
+      <h3>Does CrewClock work with QuickBooks?</h3>
+      <p>Yes. Your jobs and customer list sync in from QuickBooks, so nobody is typing the same list twice.</p>
+    </div>
+
+    <div class="faq reveal">
+      <h3>Can it be set up the way my company actually runs?</h3>
+      <p>Yes — that's how it's built. Crews and divisions are structured the way your company is organized, your job list and sites are loaded in and kept current, notifications are set up the way you want them, and you turn on only the add-on modules your operation needs.</p>
+    </div>
+
+    <h2 class="faqgroup">Snow, subcontractors &amp; add-ons</h2>
+
+    <div class="faq reveal">
+      <h3>We plow snow in the winter. What does the Snow module do?</h3>
+      <p>The Snow module is an optional add-on built for winter work: a dispatch board, site lists, service logging, and opens-at deadlines for your sites. It was built by a company that plows — no other time-tracking system offers snow and route features like it.</p>
+    </div>
+
+    <div class="faq reveal">
+      <h3>We use subcontractors. How are they handled?</h3>
+      <p>With the subcontractor management add-on, sub companies and their crews get site access under their own names, so their work is recorded as theirs. Insurance certificates are tracked, and managers get alerts when a sub's certificate is expired or missing.</p>
+    </div>
+
+    <div class="faq reveal">
+      <h3>What other add-ons are available?</h3>
+      <p>Proposals &amp; contracts (build them and send them through the e-sign flow), mass email (storm updates and customer emails straight from the app), SMS notifications (assignment texts to your crews on your own texting line), CC Live Assistant (a hands-free voice assistant across the whole app — who's clocked in, job status, hours and reports read back, and snow dispatch in winter), and API / ops reports access for your office. Add-ons are optional and priced on top of the core — you only pay for the ones you turn on.</p>
+    </div>
+
+    <div class="faq reveal">
+      <h3>Can I get CrewClock together with a phone-answering system?</h3>
+      <p>Yes. CrewClock bundles with VoiceAI Pro, our AI receptionist that answers every call on the first ring, 24/7. CrewClock runs the field; VoiceAI Pro runs the phones. Every pricing tier has a bundle price that costs less than the two systems bought separately.</p>
+    </div>
+
+    <h2 class="faqgroup">Pricing &amp; getting started</h2>
+
+    <div class="faq reveal">
+      <h3>What does CrewClock cost?</h3>
+      <p>Pricing is by team size. The core is $247/mo for 1–5 employees, $297/mo for 6–10, $447/mo for 11–25, and $647/mo for 26–50, with a one-time setup fee of $895 / $1,195 / $1,795 / $2,695 for those tiers. Companies with 51+ employees are custom — talk to us. Add-ons are priced on top, and you only pay for the ones you turn on.</p>
+    </div>
+
+    <div class="faq reveal">
+      <h3>Is there a free trial?</h3>
+      <p>For our first clients, yes: the setup fee is waived and the first two weeks are free. Before you start, we agree in writing on what success looks like, so you can judge it yourself at day 14.</p>
+    </div>
+
+    <div class="faq reveal">
+      <h3>What if it doesn't work for us? Can we get our data out?</h3>
+      <p>Then we part ways — no hard feelings and no contract trap. If you leave, you keep your data: your timesheets and records are yours, and we provide an export of your company's data. See the <a href="terms.html">Terms of Service</a> for the details.</p>
+    </div>
+
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <div class="demo-box reveal">
+      <p class="kicker" style="color:var(--amber)">See it live</p>
+      <h2>Still deciding? Watch it run.</h2>
+      <p style="margin-top:8px"><strong>See it running on a real company, not a slide deck.</strong></p>
+      <p style="margin-top:8px">A demo is 20 minutes with John Centore, a working contractor — CrewClock was built inside his own 25-person operation. You'll see real crews, real jobs, and real data, and you can ask him anything about running it.</p>
+      <p style="margin-top:24px"><a class="btn" href="index.html#demo">Book a demo</a></p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><strong>CrewClock</strong> — A Centore's AI Solutions product.</p>
+    <p style="margin-top:6px">CrewClock runs daily in a real 25-person field operation, on the owner's own crews.</p>
+    <nav class="footnav" aria-label="Footer">
+      <a href="index.html">Home</a>
+      <a href="faq.html">FAQ</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms of Service</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}})},{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+</script>
+</body>
+</html>
