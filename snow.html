@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CrewClock for Snow &amp; Ice — Routes, documented while they happen | mycrewclock.com</title>
+<meta name="description" content="CrewClock's Snow module: dispatch board, site lists, GPS-stamped service logging and opens-at deadlines — built by a company that plows, and running its own snow book today.">
+<style>
+  :root{
+    --char:#101820; --char2:#182635; --navy:#0e2237;
+    --steel:#2f7fc4; --steel-d:#1d4e79; --steel-l:#dcebf7;
+    --amber:#f5a800; --amber-d:#c78500;
+    --ink:#1c2530; --muted:#5a6a78; --line:#d8e2ea;
+    --bg:#f4f6f8; --card:#ffffff; --radius:12px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;font-size:17px}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+  .kicker{text-transform:uppercase;letter-spacing:.16em;font-size:12.5px;font-weight:800;color:var(--steel)}
+  h1,h2,h3{font-family:"Arial Narrow","Helvetica Neue Condensed",-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;letter-spacing:.01em}
+  h2{font-size:32px;font-weight:800;text-transform:uppercase;color:var(--char);line-height:1.15}
+  .lead{color:var(--muted);max-width:720px;margin:10px 0 30px}
+  section{padding:64px 0}
+  header{position:sticky;top:0;z-index:50;background:var(--char);box-shadow:0 2px 14px rgba(0,0,0,.35)}
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:13px 0;gap:12px;flex-wrap:wrap}
+  .logo{color:#fff;text-decoration:none;font-weight:900;font-size:23px;letter-spacing:.04em;text-transform:uppercase}
+  .logo b{color:var(--amber);font-weight:900}
+  .logo small{display:block;font-size:11px;font-weight:600;letter-spacing:.18em;color:#9fb4c6;text-transform:uppercase}
+  .nav nav{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+  .nav nav a{color:#d7e3ee;text-decoration:none;font-size:15px;font-weight:600}
+  .nav nav a:hover{color:#fff}
+  .btn{display:inline-block;background:var(--amber);color:#161006;text-decoration:none;font-weight:800;padding:13px 26px;border-radius:8px;font-size:16.5px;box-shadow:0 4px 0 var(--amber-d);transition:transform .15s ease,box-shadow .15s ease}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 6px 0 var(--amber-d)}
+  .nav .btn{padding:10px 20px;box-shadow:none}
+  .hero{background:linear-gradient(135deg,var(--char) 0%,var(--navy) 62%,#14324f 100%);color:#fff;padding:70px 0 56px;overflow:hidden}
+  .hero .kicker{color:var(--amber)}
+  .hero h1{font-size:44px;line-height:1.08;font-weight:900;text-transform:uppercase;margin:14px 0 18px}
+  .hero h1 em{font-style:normal;color:var(--amber)}
+  .hero p.sub{font-size:18.5px;color:#c3d3e2;max-width:620px;margin-bottom:28px}
+  .stats{background:var(--char);border-top:4px solid var(--amber)}
+  .stats .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding-top:26px;padding-bottom:26px}
+  .stat{text-align:center;padding:6px 10px}
+  .stat .n{font-size:30px;font-weight:900;color:#fff;font-family:"Arial Narrow",Arial,sans-serif}
+  .stat .n span{color:var(--amber)}
+  .stat .l{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:#9fb4c6;font-weight:700;margin-top:2px}
+  .proof{background:linear-gradient(120deg,var(--steel-d),var(--navy));color:#fff;border-radius:var(--radius);padding:36px;border-left:8px solid var(--amber)}
+  .proof h2{color:#fff}
+  .proof .big{font-size:21px;margin-top:10px}
+  .proof p{color:#dbe7f1;max-width:840px}
+  .proof p+p{margin-top:10px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+  .card{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--steel);border-radius:var(--radius);padding:24px}
+  .card h3{font-size:19px;font-weight:800;color:var(--char);margin-bottom:6px}
+  .card p{color:var(--muted);font-size:15.5px}
+  .card.hot{border:2px solid var(--amber)}
+  .card .tag{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--steel);margin-bottom:8px}
+  .alt{background:#e9eef3}
+  .checks{list-style:none}
+  .checks li{padding:8px 0 8px 30px;position:relative;border-bottom:1px dashed var(--line);font-size:15.5px;color:var(--muted)}
+  .checks li:last-child{border-bottom:none}
+  .checks li::before{content:"✓";position:absolute;left:2px;top:8px;color:#1d9e57;font-weight:900}
+  .checks li b{color:var(--char)}
+  .price-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;align-items:stretch}
+  .pcard{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px 20px;display:flex;flex-direction:column}
+  .pcard .tier{font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--steel)}
+  .pcard .core{font-size:34px;font-weight:900;color:var(--char);margin:8px 0 0;font-family:"Arial Narrow",Arial,sans-serif}
+  .pcard .core small{font-size:15px;color:var(--muted);font-weight:600}
+  .pcard .setup{font-size:14px;color:var(--muted);border-bottom:1px dashed var(--line);padding-bottom:12px;margin-bottom:12px}
+  .pcard .bundle{margin-top:auto;background:var(--char);color:#fff;border-radius:9px;padding:12px}
+  .pcard .bundle .bl{font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--amber)}
+  .pcard .bundle .bp{font-size:21px;font-weight:900}
+  .pcard .bundle .bp small{font-size:13px;font-weight:600}
+  .pcard .bundle .bs{font-size:12.5px;color:#a9c6de}
+  .pcard.hot{border:2px solid var(--amber)}
+  .custom{margin-top:16px;background:var(--steel-l);border:1px dashed var(--steel);border-radius:var(--radius);padding:18px 22px;font-weight:700;color:var(--steel-d)}
+  .pnote{margin-top:16px;color:var(--muted);max-width:760px}
+  .pnote strong{color:var(--ink)}
+  .demo-box{background:var(--char);color:#fff;border-radius:var(--radius);padding:38px;border-top:6px solid var(--amber)}
+  .demo-box h2{color:#fff}
+  .demo-box p{color:#c3d3e2;max-width:700px}
+  .demo-box p strong{color:#fff}
+  footer{background:var(--char);color:#8fa5b8;padding:30px 0;font-size:14.5px;border-top:1px solid #26384a}
+  footer strong{color:#fff}
+  @media (max-width:900px){.price-grid{grid-template-columns:1fr 1fr}.grid3,.grid4{grid-template-columns:1fr 1fr}}
+  @media (max-width:720px){
+    .hero h1{font-size:31px}
+    .grid,.grid3,.grid4{grid-template-columns:1fr}.stats .wrap{grid-template-columns:1fr;gap:18px}
+    .price-grid{grid-template-columns:1fr}section{padding:42px 0}
+  }
+</style>
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-28HRLE6YML"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-28HRLE6YML');
+</script>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="index.html">Crew<b>Clock</b><small>Time tracking for field crews</small></a>
+    <nav aria-label="Main">
+      <a href="index.html#features">What it does</a>
+      <a href="#modules">Ways to run it</a>
+      <a href="#pricing">Pricing</a>
+      <a href="index.html">Full platform</a>
+      <a class="btn" href="#demo">Book a demo</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <p class="kicker">CrewClock · Snow &amp; Ice</p>
+    <h1>Snow routes, <em>documented</em> while they happen.</h1>
+    <p class="sub">A 3 AM push leaves no paper trail — unless your system writes it. CrewClock's Snow module runs your dispatch board, your site lists, and a GPS-stamped service record for every visit, built by a company that plows its own routes on it every storm.</p>
+    <a class="btn" href="#demo">Book a 20-minute demo</a>
+    <p style="margin-top:16px;color:#a9c6de;font-size:15px">One platform. Every season. Built by contractors, for contractors.</p>
+  </div>
+</div>
+<div class="stats">
+  <div class="wrap">
+    <div class="stat"><div class="n">26 <span>contracts</span></div><div class="l">Snow contracts run on CrewClock this season at the company that built it</div></div>
+    <div class="stat"><div class="n">27 <span>sites</span></div><div class="l">Snow sites dispatched and logged on the system</div></div>
+    <div class="stat"><div class="n">Every <span>visit</span></div><div class="l">GPS-stamped and time-stamped as it happens — not reconstructed later</div></div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <p class="kicker">The storm-night problem</p>
+    <h2>When a client asks "were you here?" — show them</h2>
+    <p class="lead">Snow work happens in the dark, on a deadline, across a whole route of properties. The disputes come later: a slip-and-fall claim, a client who says the lot was never touched, a bill questioned three weeks after the storm. Memory and paper logs don't hold up. A record written at the site, while the work happens, does.</p>
+    <div class="grid3">
+      <div class="card">
+        <h3>Dispatch board</h3>
+        <p>Build the storm's routes from your site list and assign them from one board. Every driver and sub works from the same picture of the night.</p>
+      </div>
+      <div class="card">
+        <h3>Service logging at the site</h3>
+        <p>Each visit is logged at the property with GPS and a timestamp — plow, salt, walkways — as it happens, not from the cab at the end of the route.</p>
+      </div>
+      <div class="card">
+        <h3>Opens-at deadlines</h3>
+        <p>Sites carry their own opens-at times, so a retail lot that needs to be clear by 6 AM is worked and proven on its deadline, not the route's average.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <div class="proof">
+      <p class="kicker" style="color:var(--amber)">Run it your size</p>
+      <h2>One truck or a whole fleet — the record matters the same</h2>
+      <p class="big"><strong>If you run the route yourself, your service log is your billing proof.</strong></p>
+      <p>Running solo or with one truck, you are the crew, the dispatcher, and the office. The log you create at each site is what you bill from and what you answer with when a client questions a visit — no separate paperwork at midnight after a 14-hour push.</p>
+      <p><strong style="color:#fff">Running multiple trucks and subs?</strong> The dispatch board shows who is assigned where, subs log their own sites under their own names, and the office watches the storm come together site by site instead of calling around for status.</p>
+    </div>
+  </div>
+</section>
+
+<section id="modules">
+  <div class="wrap">
+    <p class="kicker">Modular — take what fits</p>
+    <h2>Four ways to run CrewClock</h2>
+    <p class="lead">CrewClock is modular. Start with what this season needs; add the rest when it earns its place. One platform — you never re-buy your own data or retrain your crew on a new system.</p>
+    <div class="grid4">
+      <div class="card">
+        <div class="tag">Option 1</div>
+        <h3>Time Tracking alone</h3>
+        <p>GPS clock-ins, job switching, timesheets, and the WinShare bonus system — the year-round core for any field crew.</p>
+      </div>
+      <div class="card hot">
+        <div class="tag">Option 2 · Winter</div>
+        <h3>Snow alone</h3>
+        <p>The Snow module on its own for the winter book: dispatch board, site lists, service logging, and opens-at deadlines.</p>
+      </div>
+      <div class="card">
+        <div class="tag">Option 3</div>
+        <h3>Time Tracking + Snow</h3>
+        <p>Crew hours and storm work in one record — who was out, where, and what the storm cost, without two systems.</p>
+      </div>
+      <div class="card">
+        <div class="tag">Option 4</div>
+        <h3>The full platform</h3>
+        <p>Everything: subcontractor management, proposals &amp; contracts, mass email, text notifications, and the CC Live Assistant working dispatch in winter.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt">
+  <div class="wrap">
+    <p class="kicker">What's in the Snow module</p>
+    <h2>On the record</h2>
+    <div class="grid">
+      <div class="card">
+        <ul class="checks">
+          <li><b>Dispatch board</b> — routes built from your site list and assigned per storm</li>
+          <li><b>Site lists</b> — every property with its service level and opens-at time</li>
+          <li><b>Service logging</b> — each visit logged at the site, GPS-stamped and time-stamped</li>
+          <li><b>Subcontractor access</b> — subs see their sites and log under their own names</li>
+        </ul>
+      </div>
+      <div class="card">
+        <ul class="checks">
+          <li><b>Customer notifications</b> — service emails your clients can rely on</li>
+          <li><b>Storm history</b> — the whole season's record, site by site, when a question comes</li>
+          <li><b>Crew hours in the same system</b> — pair with Time Tracking and the payroll side is already done</li>
+          <li><b>Set up around your routes</b> — your sites loaded in and configured with you, in person</li>
+        </ul>
+      </div>
+    </div>
+    <div style="margin-top:26px">
+      <video controls preload="metadata" src="crewclock-demo.mp4" style="width:100%;border-radius:14px;background:#000" aria-label="CrewClock demo video"></video>
+      <p style="text-align:center;color:var(--muted);font-size:14.5px;margin-top:10px">Watch the 3-minute rundown — the whole operation, snow included, in one system.</p>
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="wrap">
+    <p class="kicker">Straight numbers</p>
+    <h2>Pricing</h2>
+    <p class="lead">Pricing is by team size — a small crew doesn't pay what a big crew pays. The core platform is below; the Snow module is configured at setup for the way you run it, and you only pay for the modules you turn on.</p>
+    <div class="price-grid">
+      <div class="pcard">
+        <div class="tier">1–5 employees</div>
+        <div class="core">$247<small>/mo</small></div>
+        <div class="setup">CrewClock core · One-time setup $895</div>
+        <div class="bundle"><div class="bl">With VoiceAI Pro</div><div class="bp">$547<small>/mo</small></div><div class="bs">Saves $97/mo vs separate</div></div>
+      </div>
+      <div class="pcard">
+        <div class="tier">6–10 employees</div>
+        <div class="core">$297<small>/mo</small></div>
+        <div class="setup">CrewClock core · One-time setup $1,195</div>
+        <div class="bundle"><div class="bl">With VoiceAI Pro</div><div class="bp">$697<small>/mo</small></div><div class="bs">Saves $97/mo vs separate</div></div>
+      </div>
+      <div class="pcard hot">
+        <div class="tier">11–25 employees</div>
+        <div class="core">$447<small>/mo</small></div>
+        <div class="setup">CrewClock core · One-time setup $1,795</div>
+        <div class="bundle"><div class="bl">With VoiceAI Pro</div><div class="bp">$1,047<small>/mo</small></div><div class="bs">Saves $197/mo vs separate</div></div>
+      </div>
+      <div class="pcard">
+        <div class="tier">26–50 employees</div>
+        <div class="core">$647<small>/mo</small></div>
+        <div class="setup">CrewClock core · One-time setup $2,695</div>
+        <div class="bundle"><div class="bl">With VoiceAI Pro</div><div class="bp">$1,597<small>/mo</small></div><div class="bs">Saves $247/mo vs separate</div></div>
+      </div>
+    </div>
+    <div class="custom">51+ employees — Custom. Talk to us.</div>
+    <p class="pnote"><strong>First clients: setup waived + first 2 weeks free.</strong> We're opening CrewClock to a small number of companies first — for those first clients, the setup fee above is waived and the first two weeks are free, with what success looks like agreed in writing before you start.</p>
+  </div>
+</section>
+
+<section id="demo" style="padding-top:0">
+  <div class="wrap">
+    <div class="demo-box">
+      <p class="kicker" style="color:var(--amber)">See it live</p>
+      <h2>Book a demo</h2>
+      <p style="margin-top:8px"><strong>See it running a real snow book, not a slide deck.</strong></p>
+      <p style="margin-top:8px">A demo is 20 minutes with John Centore, a working contractor — CrewClock was built inside his own operation, and his snow contracts run on it this season. You'll see real sites, real routes, and real service records.</p>
+      <p style="margin-top:24px"><a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSdytcK0j6ySJLSCwWQyl5-pYEvOua1UMq5az_esWcyqE9NDeQ/viewform" target="_blank" rel="noopener">Request my demo</a></p>
+      <p style="margin-top:12px;font-size:14px">Two minutes to fill out — we'll call you to set up your demo.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p><strong>CrewClock</strong> — A <a href="https://centores.ai" style="color:#d7e3ee">Centore's AI Solutions</a> product.</p>
+    <p style="margin-top:6px">CrewClock runs daily in a real working operation, on the owner's own crews.</p>
+    <nav aria-label="Footer" style="margin-top:16px;display:flex;gap:20px;flex-wrap:wrap">
+      <a href="index.html" style="color:#d7e3ee;text-decoration:none;font-weight:600">Home</a>
+      <a href="snow.html" style="color:#d7e3ee;text-decoration:none;font-weight:600">Snow &amp; Ice</a>
+      <a href="faq.html" style="color:#d7e3ee;text-decoration:none;font-weight:600">FAQ</a>
+      <a href="about.html" style="color:#d7e3ee;text-decoration:none;font-weight:600">About</a>
+      <a href="contact.html" style="color:#d7e3ee;text-decoration:none;font-weight:600">Contact</a>
+      <a href="privacy.html" style="color:#d7e3ee;text-decoration:none;font-weight:600">Privacy Policy</a>
+      <a href="terms.html" style="color:#d7e3ee;text-decoration:none;font-weight:600">Terms of Service</a>
+    </nav>
+  </div>
+</footer>
+
+</body>
+</html>
